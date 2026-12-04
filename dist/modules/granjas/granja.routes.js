@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const granja_controller_1 = require("./granja.controller");
+const auth_middleware_1 = require("../../shared/auth.middleware");
+const router = (0, express_1.Router)();
+router.get('/', (0, auth_middleware_1.verificarRol)(['ADMIN', 'USUARIO', 'VISUALIZADOR']), granja_controller_1.GranjaController.listarGranjas);
+router.post('/', (0, auth_middleware_1.verificarRol)(['ADMIN']), granja_controller_1.GranjaController.crearGranja);
+router.put('/:id/dias-pedido', (0, auth_middleware_1.verificarRol)(['ADMIN']), granja_controller_1.GranjaController.actualizarDiasPedido);
+exports.default = router;

@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1350" width="1600" height="1350" style="background:#090d16; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
+  <defs>
+    <style>
+      .title { fill: #38bdf8; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+      .subtitle { fill: #94a3b8; font-size: 13px; }
+      .card-header { font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .field-pk { font-size: 11.5px; fill: #38bdf8; font-weight: 700; font-family: Consolas, monospace; }
+      .field-fk { font-size: 11.5px; fill: #fbbf24; font-weight: 700; font-family: Consolas, monospace; }
+      .field-norm { font-size: 11.5px; fill: #e2e8f0; font-family: Consolas, monospace; }
+      .field-type { font-size: 11px; fill: #64748b; font-family: Consolas, monospace; }
+      .badge-pk { fill: #0284c7; }
+      .badge-fk { fill: #d97706; }
+      .badge-text { font-size: 9px; font-weight: 800; fill: #ffffff; }
+      .card-bg { fill: #111827; stroke: #1f2937; stroke-width: 1.5; rx: 8; }
+      .header-bg { rx: 8; }
+      .rel-line { stroke: #3b82f6; stroke-width: 1.5; fill: none; stroke-dasharray: 4,4; opacity: 0.75; }
+      .rel-solid { stroke: #38bdf8; stroke-width: 1.8; fill: none; opacity: 0.85; }
+      .marker-dot { fill: #38bdf8; }
+    </style>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+      <circle cx="5" cy="5" r="3.5" class="marker-dot"/>
+    </marker>
+  </defs>
+
+  <!-- BANNER SUPERIOR -->
+  <rect x="40" y="25" width="1520" height="65" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="70" y="58" class="title">PigData 2.0 — Modelo Lógico Relacional (MySQL)</text>
+  <text x="70" y="77" class="subtitle">Arquitectura de Datos y Relaciones orientada a especificaciones Obsidian (baul/PigData 2.0/modulos)</text>
+
+  <!-- ================= LÍNEAS DE RELACIÓN ================= -->
+  <!-- granjas a granja_procedencias -->
+  <path d="M 330 200 L 390 200" class="rel-solid" marker-end="url(#dot)"/>
+  <!-- granjas a bodegas -->
+  <path d="M 185 360 L 185 410" class="rel-solid" marker-end="url(#dot)"/>
+  <!-- bodegas a stock_alimentos -->
+  <path d="M 330 500 L 390 500" class="rel-solid" marker-end="url(#dot)"/>
+  <!-- granjas a lotes -->
+  <path d="M 330 260 L 680 260" class="rel-solid" marker-end="url(#dot)"/>
+  <!-- granjas a usuarios -->
+  <path d="M 185 360 L 185 710 L 70 710 L 70 760" class="rel-line" marker-end="url(#dot)"/>
+  <!-- usuarios a usuario_permisos -->
+  <path d="M 330 870 L 390 870" class="rel-solid" marker-end="url(#dot)"/>
+  <!-- lotes a cerdos_movimientos -->
+  <path d="M 970 300 L 1040 300" class="rel-solid" marker-end="url(#dot)"/>
+  <!-- causas_mortalidad a detalles_mortalidad -->
+  <path d="M 1185 1060 L 1185 1110" class="rel-solid" marker-end="url(#dot)"/>
+  <!-- detalles_mortalidad a cerdos_movimientos -->
+  <path d="M 1185 1110 L 1185 750" class="rel-line" marker-end="url(#dot)"/>
+  <!-- lotes a alimentos_movimientos -->
+  <path d="M 825 460 L 825 760" class="rel-line" marker-end="url(#dot)"/>
+
+  <!-- ================= TABLA 1: granjas ================= -->
+  <g transform="translate(40, 115)">
+    <rect class="card-bg" width="290" height="245"/>
+    <path d="M 0 8 Q 0 0 8 0 L 282 0 Q 290 0 290 8 L 290 38 L 0 38 Z" fill="#0284c7"/>
+    <text x="15" y="25" class="card-header">granjas (Granjas y Sedes)</text>
+    
+    <text x="15" y="62" class="field-pk">id</text><text x="180" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-norm">codigo_manager</text><text x="180" y="86" class="field-type">VARCHAR(50) [UQ]</text>
+    <text x="15" y="110" class="field-norm">nombre</text><text x="180" y="110" class="field-type">VARCHAR(100) [UQ]</text>
+    <text x="15" y="134" class="field-norm">ubicacion</text><text x="180" y="134" class="field-type">VARCHAR(255)</text>
+    <text x="15" y="158" class="field-norm">tipo</text><text x="180" y="158" class="field-type">ENUM('INTEG','PROP')</text>
+    <text x="15" y="182" class="field-norm">creado_en</text><text x="180" y="182" class="field-type">TIMESTAMP</text>
+    <text x="15" y="206" class="field-norm">actualizado_en</text><text x="180" y="206" class="field-type">TIMESTAMP</text>
+  </g>
+
+  <!-- ================= TABLA 2: granja_procedencias ================= -->
+  <g transform="translate(390, 115)">
+    <rect class="card-bg" width="250" height="155"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 38 L 0 38 Z" fill="#0369a1"/>
+    <text x="15" y="25" class="card-header">granja_procedencias</text>
+    
+    <text x="15" y="62" class="field-pk">id</text><text x="160" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-fk">granja_id</text><text x="160" y="86" class="field-type">INT [FK]</text>
+    <text x="15" y="110" class="field-norm">procedencia_nombre</text><text x="160" y="110" class="field-type">VARCHAR(100)</text>
+    <text x="15" y="134" class="subtitle" style="font-size:10px;">Sucursales origen autorizadas</text>
+  </g>
+
+  <!-- ================= TABLA 3: bodegas ================= -->
+  <g transform="translate(40, 410)">
+    <rect class="card-bg" width="290" height="200"/>
+    <path d="M 0 8 Q 0 0 8 0 L 282 0 Q 290 0 290 8 L 290 38 L 0 38 Z" fill="#0f766e"/>
+    <text x="15" y="25" class="card-header">bodegas (Almacenamiento)</text>
+    
+    <text x="15" y="62" class="field-pk">id</text><text x="180" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-fk">granja_id</text><text x="180" y="86" class="field-type">INT [FK]</text>
+    <text x="15" y="110" class="field-norm">nombre</text><text x="180" y="110" class="field-type">VARCHAR(100)</text>
+    <text x="15" y="134" class="field-norm">capacidad_almacenamiento</text><text x="180" y="134" class="field-type">DECIMAL(12,2)</text>
+    <text x="15" y="158" class="field-norm">sitio</text><text x="180" y="158" class="field-type">ENUM('CEBA'..)</text>
+    <text x="15" y="182" class="field-norm">creado_en</text><text x="180" y="182" class="field-type">TIMESTAMP</text>
+  </g>
+
+  <!-- ================= TABLA 4: stock_alimentos ================= -->
+  <g transform="translate(390, 390)">
+    <rect class="card-bg" width="250" height="220"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 38 L 0 38 Z" fill="#047857"/>
+    <text x="15" y="25" class="card-header">stock_alimentos (Catálogo)</text>
+    
+    <text x="15" y="62" class="field-pk">id</text><text x="160" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-fk">bodega_id</text><text x="160" y="86" class="field-type">INT [FK]</text>
+    <text x="15" y="110" class="field-fk">granja_id</text><text x="160" y="110" class="field-type">INT [FK]</text>
+    <text x="15" y="134" class="field-norm">tipo_alimento</text><text x="160" y="134" class="field-type">VARCHAR(100)</text>
+    <text x="15" y="158" class="field-norm">stock_actual</text><text x="160" y="158" class="field-type">DECIMAL(12,2)</text>
+    <text x="15" y="182" class="field-norm">actualizado_en</text><text x="160" y="182" class="field-type">TIMESTAMP</text>
+  </g>
+
+  <!-- ================= TABLA 5: usuarios ================= -->
+  <g transform="translate(40, 760)">
+    <rect class="card-bg" width="290" height="240"/>
+    <path d="M 0 8 Q 0 0 8 0 L 282 0 Q 290 0 290 8 L 290 38 L 0 38 Z" fill="#4338ca"/>
+    <text x="15" y="25" class="card-header">usuarios (Acceso y Seguridad)</text>
+    
+    <text x="15" y="62" class="field-pk">id</text><text x="180" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-norm">nombre</text><text x="180" y="86" class="field-type">VARCHAR(120)</text>
+    <text x="15" y="110" class="field-norm">usuario</text><text x="180" y="110" class="field-type">VARCHAR(60) [UQ]</text>
+    <text x="15" y="134" class="field-norm">password_hash</text><text x="180" y="134" class="field-type">VARCHAR(255)</text>
+    <text x="15" y="158" class="field-norm">rol</text><text x="180" y="158" class="field-type">VARCHAR(50)</text>
+    <text x="15" y="182" class="field-fk">granja_id</text><text x="180" y="182" class="field-type">INT [FK]</text>
+    <text x="15" y="206" class="field-norm">activo</text><text x="180" y="206" class="field-type">TINYINT(1)</text>
+  </g>
+
+  <!-- ================= TABLA 6: usuario_permisos ================= -->
+  <g transform="translate(390, 760)">
+    <rect class="card-bg" width="250" height="200"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 38 L 0 38 Z" fill="#3730a3"/>
+    <text x="15" y="25" class="card-header">usuario_permisos</text>
+    
+    <text x="15" y="62" class="field-pk">id</text><text x="160" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-fk">usuario_id</text><text x="160" y="86" class="field-type">INT [FK]</text>
+    <text x="15" y="110" class="field-norm">modulo</text><text x="160" y="110" class="field-type">VARCHAR(60)</text>
+    <text x="15" y="134" class="field-norm">operacion</text><text x="160" y="134" class="field-type">VARCHAR(60)</text>
+    <text x="15" y="158" class="field-norm">permitido</text><text x="160" y="158" class="field-type">TINYINT(1)</text>
+    <text x="15" y="182" class="subtitle" style="font-size:10px;">Tabla de operatividad granular</text>
+  </g>
+
+  <!-- ================= TABLA 7: lotes ================= -->
+  <g transform="translate(680, 115)">
+    <rect class="card-bg" width="290" height="345"/>
+    <path d="M 0 8 Q 0 0 8 0 L 282 0 Q 290 0 290 8 L 290 38 L 0 38 Z" fill="#b91c1c"/>
+    <text x="15" y="25" class="card-header">lotes (Eje Principal Sistema)</text>
+    
+    <text x="15" y="62" class="field-pk">id</text><text x="180" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-norm">nombre</text><text x="180" y="86" class="field-type">VARCHAR(50) [UQ]</text>
+    <text x="15" y="110" class="field-fk">granja_id</text><text x="180" y="110" class="field-type">INT [FK]</text>
+    <text x="15" y="134" class="field-norm">sitio</text><text x="180" y="134" class="field-type">ENUM('CEBA'..)</text>
+    <text x="15" y="158" class="field-norm">fecha_inicial</text><text x="180" y="158" class="field-type">DATE</text>
+    <text x="15" y="182" class="field-norm">procedencia</text><text x="180" y="182" class="field-type">VARCHAR(100)</text>
+    <text x="15" y="206" class="field-norm">peso_inicial_promedio</text><text x="180" y="206" class="field-type">DECIMAL(8,2)</text>
+    <text x="15" y="230" class="field-norm">edad_inicial_promedio</text><text x="180" y="230" class="field-type">INT</text>
+    <text x="15" y="254" class="field-norm">estado</text><text x="180" y="254" class="field-type">ENUM('ACT','INAC')</text>
+    <text x="15" y="278" class="field-norm">fecha_registro</text><text x="180" y="278" class="field-type">TIMESTAMP</text>
+    <rect x="15" y="295" width="260" height="35" rx="5" fill="#1e293b"/>
+    <text x="25" y="316" class="subtitle" style="font-size:10px; fill:#fca5a5;">Regla: Semáforo saldo &lt;= 30 y Alerta &gt; 2.5% mort.</text>
+  </g>
+
+  <!-- ================= TABLA 8: cerdos_movimientos ================= -->
+  <g transform="translate(1040, 115)">
+    <rect class="card-bg" width="340" height="610"/>
+    <path d="M 0 8 Q 0 0 8 0 L 332 0 Q 340 0 340 8 L 340 38 L 0 38 Z" fill="#c2410c"/>
+    <text x="15" y="25" class="card-header">cerdos_movimientos (Entr/Sal/Mort)</text>
+    
+    <text x="15" y="62" class="field-pk">id</text><text x="220" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-fk">granja_id</text><text x="220" y="86" class="field-type">INT [FK]</text>
+    <text x="15" y="110" class="field-fk">lote_id</text><text x="220" y="110" class="field-type">INT [FK]</text>
+    <text x="15" y="134" class="field-fk">usuario_id</text><text x="220" y="134" class="field-type">INT [FK]</text>
+    <text x="15" y="158" class="field-norm">sitio</text><text x="220" y="158" class="field-type">ENUM('CEBA'..)</text>
+    <text x="15" y="182" class="field-norm">movimiento</text><text x="220" y="182" class="field-type">ENUM('ENTR'..)</text>
+    <text x="15" y="206" class="field-norm">procedencia</text><text x="220" y="206" class="field-type">VARCHAR(100)</text>
+    <text x="15" y="230" class="field-norm">destino</text><text x="220" y="230" class="field-type">VARCHAR(100)</text>
+    <text x="15" y="254" class="field-norm">edad</text><text x="220" y="254" class="field-type">INT (Entrada)</text>
+    <text x="15" y="278" class="field-norm">peso_promedio</text><text x="220" y="278" class="field-type">DECIMAL(8,2)</text>
+    <text x="15" y="302" class="field-norm">numero_machos</text><text x="220" y="302" class="field-type">INT</text>
+    <text x="15" y="326" class="field-norm">numero_hembras</text><text x="220" y="326" class="field-type">INT</text>
+    <text x="15" y="350" class="field-norm">cantidad</text><text x="220" y="350" class="field-type">INT [CALCULADO]</text>
+    <text x="15" y="374" class="field-norm">vehiculo</text><text x="220" y="374" class="field-type">VARCHAR(80)</text>
+    <text x="15" y="398" class="field-norm">num_remision</text><text x="220" y="398" class="field-type">VARCHAR(80)</text>
+    <text x="15" y="422" class="field-norm">num_guia_sanitaria</text><text x="220" y="422" class="field-type">VARCHAR(80) (Salida)</text>
+    <text x="15" y="446" class="field-norm">tiempo_ayuno_horas</text><text x="220" y="446" class="field-type">DECIMAL(5,2)</text>
+    <text x="15" y="470" class="field-fk">detalle_mortalidad_id</text><text x="220" y="470" class="field-type">INT [FK] (Mort)</text>
+    <text x="15" y="494" class="field-norm">fecha_captura</text><text x="220" y="494" class="field-type">TIMESTAMP</text>
+    <rect x="15" y="520" width="310" height="65" rx="5" fill="#1e293b"/>
+    <text x="25" y="540" class="subtitle" style="font-size:10px; fill:#fdba74;">• Al crear Lote se exige registrar Entrada.</text>
+    <text x="25" y="558" class="subtitle" style="font-size:10px; fill:#fdba74;">• Ayuno y Guía solo aplican en Salidas.</text>
+    <text x="25" y="574" class="subtitle" style="font-size:10px; fill:#fdba74;">• Causa y Detalle obligatorios en Mortalidad.</text>
+  </g>
+
+  <!-- ================= TABLA 9: causas y detalles mortalidad ================= -->
+  <g transform="translate(1040, 770)">
+    <rect class="card-bg" width="340" height="135"/>
+    <path d="M 0 8 Q 0 0 8 0 L 332 0 Q 340 0 340 8 L 340 38 L 0 38 Z" fill="#9a3412"/>
+    <text x="15" y="25" class="card-header">causas_mortalidad</text>
+    <text x="15" y="62" class="field-pk">id</text><text x="220" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-norm">nombre</text><text x="220" y="86" class="field-type">VARCHAR(100) [UQ]</text>
+  </g>
+
+  <g transform="translate(1040, 940)">
+    <rect class="card-bg" width="340" height="155"/>
+    <path d="M 0 8 Q 0 0 8 0 L 332 0 Q 340 0 340 8 L 340 38 L 0 38 Z" fill="#7c2d12"/>
+    <text x="15" y="25" class="card-header">detalles_mortalidad</text>
+    <text x="15" y="62" class="field-pk">id</text><text x="220" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-fk">causa_id</text><text x="220" y="86" class="field-type">INT [FK]</text>
+    <text x="15" y="110" class="field-norm">descripcion</text><text x="220" y="110" class="field-type">VARCHAR(150)</text>
+  </g>
+
+  <!-- ================= TABLA 10: alimentos_movimientos ================= -->
+  <g transform="translate(680, 520)">
+    <rect class="card-bg" width="310" height="420"/>
+    <path d="M 0 8 Q 0 0 8 0 L 302 0 Q 310 0 310 8 L 310 38 L 0 38 Z" fill="#065f46"/>
+    <text x="15" y="25" class="card-header">alimentos_movimientos (Consumo)</text>
+    
+    <text x="15" y="62" class="field-pk">id</text><text x="190" y="62" class="field-type">INT [PK, AI]</text>
+    <text x="15" y="86" class="field-fk">granja_id</text><text x="190" y="86" class="field-type">INT [FK]</text>
+    <text x="15" y="110" class="field-fk">usuario_id</text><text x="190" y="110" class="field-type">INT [FK]</text>
+    <text x="15" y="134" class="field-norm">sitio</text><text x="190" y="134" class="field-type">ENUM('CEBA'..)</text>
+    <text x="15" y="158" class="field-fk">lote_id</text><text x="190" y="158" class="field-type">INT [FK] (Ceba/Prec)</text>
+    <text x="15" y="182" class="field-norm">numero_hembras</text><text x="190" y="182" class="field-type">INT (Solo Cria)</text>
+    <text x="15" y="206" class="field-norm">movimiento</text><text x="190" y="206" class="field-type">ENUM('ENTR'..)</text>
+    <text x="15" y="230" class="field-norm">alimento</text><text x="190" y="230" class="field-type">VARCHAR(100)</text>
+    <text x="15" y="254" class="field-norm">cantidad</text><text x="190" y="254" class="field-type">DECIMAL(10,2)</text>
+    <text x="15" y="278" class="field-norm">vehiculo</text><text x="190" y="278" class="field-type">VARCHAR(80)</text>
+    <text x="15" y="302" class="field-norm">traslado</text><text x="190" y="302" class="field-type">VARCHAR(100)</text>
+    <text x="15" y="326" class="field-norm">fecha_registro</text><text x="190" y="326" class="field-type">TIMESTAMP</text>
+    <rect x="15" y="348" width="280" height="50" rx="5" fill="#1e293b"/>
+    <text x="25" y="368" class="subtitle" style="font-size:10px; fill:#a7f3d0;">• Si sitio = CRIA: se oculta lote y pide hembras.</text>
+    <text x="25" y="385" class="subtitle" style="font-size:10px; fill:#a7f3d0;">• Traslado exclusivo de ENTRADA.</text>
+  </g>
+</svg>

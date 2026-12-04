@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#B22B24" />
+  <title>Goloso Carnes — PigData 2.0 · Vista Celular</title>
+  <style>
+    :root {
+      --bg-soft: #ECEAE5;
+      --fg: #333333;
+      --title: #58585A;
+      --red: #B22B24;
+      --red-dark: #8C1E18;
+      --red-soft: rgba(178, 43, 36, 0.08);
+      --gold: #E5AE35;
+      --dark: #303030;
+      --muted: #6A6A6A;
+      --font: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--fg);
+      background: radial-gradient(circle at top, #F3F1ED 0%, #DFDCD5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .studio-bar {
+      width: 100%;
+      background: #FFFFFF;
+      border-bottom: 2px solid #C5C2BA;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .studio-brand svg {
+      width: 50px;
+      height: auto;
+      display: block;
+    }
+
+    .studio-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--title);
+      line-height: 1.15;
+    }
+
+    .studio-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1.5px solid #8A8A8E;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--title);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn {
+      border: 1.5px solid #8A8A8E;
+      background: #FFFFFF;
+      color: var(--dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .ctrl-btn.back-desktop {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn.back-desktop:hover {
+      background: var(--red-dark);
+      color: #FFFFFF;
+    }
+
+    .stage {
+      width: 100%;
+      padding: 20px 16px 34px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 28px;
+    }
+
+    .phone-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phone-slot.hidden {
+      display: none;
+    }
+
+    .slot-caption {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--title);
+      background: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #8A8A8E;
+    }
+
+    .phone-bezel {
+      width: 414px;
+      height: 868px;
+      padding: 12px;
+      border-radius: 46px;
+      background: linear-gradient(145deg, #2A2A2D 0%, #141416 100%);
+      box-shadow:
+        0 26px 55px rgba(20, 20, 22, 0.34),
+        0 6px 16px rgba(20, 20, 22, 0.18),
+        inset 0 0 0 2px #4A4A4F;
+    }
+
+    .phone-screen {
+      width: 390px;
+      height: 844px;
+      border-radius: 36px;
+      background: #FFFFFF;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .status-bar {
+      height: 36px;
+      padding: 8px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--dark);
+      border-bottom: 1px solid #E5E3DD;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .status-bar.on-red {
+      background: #B22B24;
+      color: #FFFFFF;
+      border-bottom: none;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 22px;
+      border-radius: 999px;
+      background: #111113;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .phone-iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      display: block;
+      background: var(--bg-soft);
+    }
+
+    .home-indicator-bar {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 124px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(48, 48, 48, 0.32);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .home-indicator-bar.on-red {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 520px) {
+      .stage { padding: 0; }
+      .slot-caption, .status-bar, .home-indicator-bar { display: none; }
+      .phone-bezel {
+        width: 100%;
+        height: calc(100vh - 68px);
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .phone-screen {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="studio-brand">
+      <svg viewBox="0 0 300 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Goloso Carnes">
+        <path d="M150 8 C230 8 288 32 288 64 C288 86 244 82 204 88 C178 92 175 118 128 118 C62 118 12 96 12 64 C12 30 70 8 150 8 Z" fill="#E30613" stroke="#24140E" stroke-width="6"/>
+        <text x="150" y="75" text-anchor="middle" font-family="'Segoe UI', Arial Black, sans-serif" font-weight="900" font-size="45" letter-spacing="1" fill="#8C0808" transform="translate(2,2)">GOLOSO</text>
+        <text x="150" y="75" text-anchor="middle" font-family="'Segoe UI', Arial Black, sans-serif" font-weight="900" font-size="45" letter-spacing="1" fill="#FFF000">GOLOSO</text>
+        <text x="233" y="114" text-anchor="middle" font-family="'Segoe UI', Arial Black, sans-serif" font-weight="900" font-size="21" letter-spacing="0.5" fill="#24140E">CARNES!</text>
+      </svg>
+      <div>
+        <div class="studio-title">PigData 2.0 · Vista Celular (390 × 844 px)</div>
+        <div class="studio-sub">Previsualización móvil en vivo conectada a tu sesión local</div>
+      </div>
+    </div>
+
+    <div class="studio-controls">
+      <div class="seg-group" role="tablist" aria-label="Modo de visualización">
+        <button id="btnModeSingle" class="seg-btn active" type="button">1 Celular</button>
+        <button id="btnModeDual" class="seg-btn" type="button">Vista Dual (Login + App)</button>
+      </div>
+      <button id="btnShowLogin" class="ctrl-btn" type="button">Ver Login</button>
+      <button id="btnShowApp" class="ctrl-btn" type="button">Ver App</button>
+      <a id="btnBackDesktop" href="/dashboard.html" class="ctrl-btn back-desktop">← Volver a Escritorio</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Marco secundario para Vista Dual (Login) -->
+    <section class="phone-slot hidden" id="dualLoginSlot">
+      <div class="slot-caption">Pantalla 1 · Login Móvil</div>
+      <div class="phone-bezel">
+        <div class="phone-screen">
+          <div class="status-bar on-red">
+            <span>9:41</span>
+            <div class="dynamic-island"></div>
+            <span>5G · 100%</span>
+          </div>
+          <iframe id="dualLoginFrame" class="phone-iframe" title="Login Móvil PigData" src="about:blank"></iframe>
+          <div class="home-indicator-bar on-red"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marco principal interactivo -->
+    <section class="phone-slot" id="mainPhoneSlot">
+      <div class="slot-caption" id="mainSlotCaption">Vista Móvil Interactiva · 390 × 844</div>
+      <div class="phone-bezel">
+        <div class="phone-screen">
+          <div class="status-bar" id="mainStatusBar">
+            <span>9:41</span>
+            <div class="dynamic-island"></div>
+            <span>5G · 100%</span>
+          </div>
+          <iframe id="mainPhoneFrame" class="phone-iframe" title="PigData 2.0 Móvil"></iframe>
+          <div class="home-indicator-bar" id="mainHomeBar"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SESSION_KEY = 'pigdata_2_pwa_session_v1';
+      const params = new URLSearchParams(window.location.search);
+      const startOnLogin = params.get('screen') === 'login';
+
+      const dualLoginSlot = document.getElementById('dualLoginSlot');
+      const dualLoginFrame = document.getElementById('dualLoginFrame');
+      const mainPhoneFrame = document.getElementById('mainPhoneFrame');
+      const mainStatusBar = document.getElementById('mainStatusBar');
+      const mainHomeBar = document.getElementById('mainHomeBar');
+      const mainSlotCaption = document.getElementById('mainSlotCaption');
+      const btnModeSingle = document.getElementById('btnModeSingle');
+      const btnModeDual = document.getElementById('btnModeDual');
+      const btnBackDesktop = document.getElementById('btnBackDesktop');
+
+      function ensureDefaultSession() {
+        try {
+          if (!localStorage.getItem(SESSION_KEY)) {
+            localStorage.setItem(
+              SESSION_KEY,
+              JSON.stringify({ id: 1, nombre: 'Vanessa Restrepo', usuario: 'v.restrepo', rol: 'Administrador' })
+            );
+          }
+        } catch (_e) {}
+      }
+
+      function updateMainChrome(isLogin) {
+        mainStatusBar.classList.toggle('on-red', isLogin);
+        mainHomeBar.classList.toggle('on-red', isLogin);
+      }
+
+      function loadMainScreen(screen) {
+        if (screen === 'login') {
+          updateMainChrome(true);
+          mainPhoneFrame.src = '/index.html';
+        } else {
+          ensureDefaultSession();
+          updateMainChrome(false);
+          mainPhoneFrame.src = '/dashboard.html';
+        }
+      }
+
+      function setMode(mode) {
+        const isDual = mode === 'dual';
+        btnModeSingle.classList.toggle('active', !isDual);
+        btnModeDual.classList.toggle('active', isDual);
+        dualLoginSlot.classList.toggle('hidden', !isDual);
+
+        if (isDual) {
+          mainSlotCaption.textContent = 'Pantalla 2 · App Operativa Móvil';
+          if (dualLoginFrame.getAttribute('src') === 'about:blank') {
+            dualLoginFrame.src = '/index.html';
+          }
+          loadMainScreen('app');
+        } else {
+          mainSlotCaption.textContent = 'Vista Móvil Interactiva · 390 × 844';
+        }
+      }
+
+      btnBackDesktop.href = startOnLogin ? '/index.html' : '/dashboard.html';
+
+      mainPhoneFrame.addEventListener('load', () => {
+        try {
+          const path = mainPhoneFrame.contentWindow.location.pathname || '';
+          const isLogin = path === '/' || path.endsWith('/index.html');
+          updateMainChrome(isLogin);
+        } catch (_e) {}
+      });
+
+      btnModeSingle.addEventListener('click', () => setMode('single'));
+      btnModeDual.addEventListener('click', () => setMode('dual'));
+      document.getElementById('btnShowLogin').addEventListener('click', () => loadMainScreen('login'));
+      document.getElementById('btnShowApp').addEventListener('click', () => loadMainScreen('app'));
+
+      loadMainScreen(startOnLogin ? 'login' : 'app');
+    })();
+  </script>
+</body>
+</html>

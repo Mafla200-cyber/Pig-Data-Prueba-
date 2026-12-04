@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const pedido_controller_1 = require("./pedido.controller");
+const auth_middleware_1 = require("../../shared/auth.middleware");
+const router = (0, express_1.Router)();
+router.get('/granja/:granjaId', (0, auth_middleware_1.verificarRol)(['ADMIN', 'USUARIO', 'VISUALIZADOR']), pedido_controller_1.PedidoController.listarPorGranja);
+router.post('/', (0, auth_middleware_1.verificarRol)(['ADMIN', 'USUARIO']), pedido_controller_1.PedidoController.crearPedido);
+router.patch('/:id/confirmar', (0, auth_middleware_1.verificarRol)(['ADMIN', 'USUARIO']), pedido_controller_1.PedidoController.confirmarRecepcion);
+exports.default = router;

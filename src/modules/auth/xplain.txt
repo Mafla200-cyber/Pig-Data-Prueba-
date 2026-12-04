@@ -1,0 +1,16 @@
+📱 Celular (Envía usuario y contraseña)
+   │
+   ▼
+1. auth.routes.ts      --> "Petición a /login recibida, pásasela al controller"
+   │
+   ▼
+2. auth.controller.ts  --> "Reviso los datos. Oye model, ¿existe este usuario?"
+   │
+   ▼
+3. auth.model.ts       --> Ejecuta SELECT en SQLite y le devuelve el usuario
+   │
+   ▼
+2. auth.controller.ts  --> "Contraseña correcta. Genero el token con rol ADMIN"
+   │
+   ▼
+📱 Celular (Recibe: "Bienvenido, rol: ADMIN, token: xyz...")

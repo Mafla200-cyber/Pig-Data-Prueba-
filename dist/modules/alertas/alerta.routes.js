@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const alerta_controller_1 = require("./alerta.controller");
+const auth_middleware_1 = require("../../shared/auth.middleware");
+const router = (0, express_1.Router)();
+router.get('/stream', (0, auth_middleware_1.verificarRol)(['ADMIN']), alerta_controller_1.AlertaController.stream);
+router.get('/', (0, auth_middleware_1.verificarRol)(['ADMIN']), alerta_controller_1.AlertaController.listar);
+router.patch('/leer-todas', (0, auth_middleware_1.verificarRol)(['ADMIN']), alerta_controller_1.AlertaController.marcarTodasLeidas);
+router.patch('/:id/leer', (0, auth_middleware_1.verificarRol)(['ADMIN']), alerta_controller_1.AlertaController.marcarLeida);
+exports.default = router;

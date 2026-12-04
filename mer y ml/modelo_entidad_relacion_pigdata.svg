@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 1900" width="1820" height="1900">
+  <defs>
+    <style>
+      .bg { fill: #18171C; }
+      .rel-stroke { stroke: #787782; stroke-width: 1.45; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .rel-label-bg { fill: #18171C; }
+      .rel-label {
+        fill: #C2C1CC;
+        font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+        font-size: 11.5px;
+        font-weight: 500;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .entity-box { fill: #27262B; stroke: #4A4952; stroke-width: 1.3; }
+      .entity-header { fill: #201F24; }
+      .entity-divider { stroke: #42414A; stroke-width: 1.2; }
+      .row-alt { fill: #242328; }
+      .entity-title {
+        fill: #F4F4F7;
+        font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+        font-size: 14.5px;
+        font-weight: 700;
+        text-anchor: middle;
+      }
+      .col-key {
+        fill: #9E9DA8;
+        font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace;
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+      .col-type {
+        fill: #B8B7C2;
+        font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace;
+        font-size: 11.5px;
+      }
+      .col-name {
+        fill: #E2E1E8;
+        font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace;
+        font-size: 11.5px;
+        text-anchor: end;
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1820" height="1900" class="bg" />
+
+  <!-- RELATIONSHIPS -->
+  <path d="M 340 160 L 725 160" class="rel-stroke" />
+    <line x1="348" y1="154" x2="348" y2="166" class="rel-stroke" />
+    <line x1="354" y1="154" x2="354" y2="166" class="rel-stroke" />
+  
+    <line x1="713.5" y1="160" x2="725" y2="153.5" class="rel-stroke" />
+    <line x1="713.5" y1="160" x2="725" y2="166.5" class="rel-stroke" />
+    <circle cx="709" cy="160" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 985 160 L 1390 160" class="rel-stroke" />
+    <line x1="993" y1="154" x2="993" y2="166" class="rel-stroke" />
+    <line x1="999" y1="154" x2="999" y2="166" class="rel-stroke" />
+  
+    <line x1="1378.5" y1="160" x2="1390" y2="153.5" class="rel-stroke" />
+    <line x1="1378.5" y1="160" x2="1390" y2="166.5" class="rel-stroke" />
+    <circle cx="1374" cy="160" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 330 1126 L 353.0 1126.0 Q 358.0 1126.0 358.0 1121.0 L 358.0 280.0 Q 358.0 275.0 363.0 275.0 L 1390 275" class="rel-stroke" />
+    <line x1="338" y1="1120" x2="338" y2="1132" class="rel-stroke" />
+    <line x1="344" y1="1120" x2="344" y2="1132" class="rel-stroke" />
+  
+    <line x1="1378.5" y1="275" x2="1390" y2="268.5" class="rel-stroke" />
+    <line x1="1378.5" y1="275" x2="1390" y2="281.5" class="rel-stroke" />
+    <circle cx="1374" cy="275" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 330 1144 L 420.0 1144.0 Q 425.0 1144.0 425.0 1139.0 L 425.0 507.0 Q 425.0 502.0 430.0 502.0 L 705 502" class="rel-stroke" />
+    <line x1="338" y1="1138" x2="338" y2="1150" class="rel-stroke" />
+    <line x1="344" y1="1138" x2="344" y2="1150" class="rel-stroke" />
+  
+    <line x1="693.5" y1="502" x2="705" y2="495.5" class="rel-stroke" />
+    <line x1="693.5" y1="502" x2="705" y2="508.5" class="rel-stroke" />
+    <circle cx="689" cy="502" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 330 1162 L 493.0 1162.0 Q 498.0 1162.0 498.0 1157.0 L 498.0 800.0 Q 498.0 795.0 503.0 795.0 L 685 795" class="rel-stroke" />
+    <line x1="338" y1="1156" x2="338" y2="1168" class="rel-stroke" />
+    <line x1="344" y1="1156" x2="344" y2="1168" class="rel-stroke" />
+  
+    <line x1="673.5" y1="795" x2="685" y2="788.5" class="rel-stroke" />
+    <line x1="673.5" y1="795" x2="685" y2="801.5" class="rel-stroke" />
+    <circle cx="669" cy="795" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 330 1180 L 720 1180" class="rel-stroke" />
+    <line x1="338" y1="1174" x2="338" y2="1186" class="rel-stroke" />
+    <line x1="344" y1="1174" x2="344" y2="1186" class="rel-stroke" />
+  
+    <line x1="708.5" y1="1180" x2="720" y2="1173.5" class="rel-stroke" />
+    <line x1="708.5" y1="1180" x2="720" y2="1186.5" class="rel-stroke" />
+    <circle cx="704" cy="1180" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 330 1198 L 493.0 1198.0 Q 498.0 1198.0 498.0 1203.0 L 498.0 1430.0 Q 498.0 1435.0 503.0 1435.0 L 1340.0 1435.0 Q 1345.0 1435.0 1345.0 1430.0 L 1345.0 1010.0 Q 1345.0 1005.0 1350.0 1005.0 L 1390 1005" class="rel-stroke" />
+    <line x1="338" y1="1192" x2="338" y2="1204" class="rel-stroke" />
+    <line x1="344" y1="1192" x2="344" y2="1204" class="rel-stroke" />
+  
+    <line x1="1378.5" y1="1005" x2="1390" y2="998.5" class="rel-stroke" />
+    <line x1="1378.5" y1="1005" x2="1390" y2="1011.5" class="rel-stroke" />
+    <circle cx="1374" cy="1005" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 330 1216 L 420.0 1216.0 Q 425.0 1216.0 425.0 1221.0 L 425.0 1635.0 Q 425.0 1640.0 430.0 1640.0 L 685 1640" class="rel-stroke" />
+    <line x1="338" y1="1210" x2="338" y2="1222" class="rel-stroke" />
+    <line x1="344" y1="1210" x2="344" y2="1222" class="rel-stroke" />
+  
+    <line x1="673.5" y1="1640" x2="685" y2="1633.5" class="rel-stroke" />
+    <line x1="673.5" y1="1640" x2="685" y2="1646.5" class="rel-stroke" />
+    <circle cx="669" cy="1640" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 330 1234 L 353.0 1234.0 Q 358.0 1234.0 358.0 1239.0 L 358.0 1820.0 Q 358.0 1825.0 363.0 1825.0 L 1340.0 1825.0 Q 1345.0 1825.0 1345.0 1820.0 L 1345.0 1695.0 Q 1345.0 1690.0 1350.0 1690.0 L 1390 1690" class="rel-stroke" />
+    <line x1="338" y1="1228" x2="338" y2="1240" class="rel-stroke" />
+    <line x1="344" y1="1228" x2="344" y2="1240" class="rel-stroke" />
+  
+    <line x1="1378.5" y1="1690" x2="1390" y2="1683.5" class="rel-stroke" />
+    <line x1="1378.5" y1="1690" x2="1390" y2="1696.5" class="rel-stroke" />
+    <circle cx="1374" cy="1690" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 1025 755 L 1190.0 755.0 Q 1195.0 755.0 1195.0 750.0 L 1195.0 395.0 Q 1195.0 390.0 1200.0 390.0 L 1390 390" class="rel-stroke" />
+    <line x1="1033" y1="749" x2="1033" y2="761" class="rel-stroke" />
+    <line x1="1039" y1="749" x2="1039" y2="761" class="rel-stroke" />
+  
+    <line x1="1378.5" y1="390" x2="1390" y2="383.5" class="rel-stroke" />
+    <line x1="1378.5" y1="390" x2="1390" y2="396.5" class="rel-stroke" />
+    <circle cx="1374" cy="390" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 1025 860 L 1390 860" class="rel-stroke" />
+    <line x1="1033" y1="854" x2="1033" y2="866" class="rel-stroke" />
+    <line x1="1039" y1="854" x2="1039" y2="866" class="rel-stroke" />
+  
+    <line x1="1378.5" y1="860" x2="1390" y2="853.5" class="rel-stroke" />
+    <line x1="1378.5" y1="860" x2="1390" y2="866.5" class="rel-stroke" />
+    <circle cx="1374" cy="860" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 990 1120 L 1037.0 1120.0 Q 1042.0 1120.0 1042.0 1115.0 L 1042.0 927.0 Q 1042.0 922.0 1047.0 922.0 L 1290.0 922.0 Q 1295.0 922.0 1295.0 917.0 L 1295.0 490.0 Q 1295.0 485.0 1300.0 485.0 L 1390 485" class="rel-stroke" />
+    <line x1="998" y1="1114" x2="998" y2="1126" class="rel-stroke" />
+    <line x1="1004" y1="1114" x2="1004" y2="1126" class="rel-stroke" />
+  
+    <line x1="1378.5" y1="485" x2="1390" y2="478.5" class="rel-stroke" />
+    <line x1="1378.5" y1="485" x2="1390" y2="491.5" class="rel-stroke" />
+    <circle cx="1374" cy="485" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 990 1171 L 1315.0 1171.0 Q 1320.0 1171.0 1320.0 1166.0 L 1320.0 960.0 Q 1320.0 955.0 1325.0 955.0 L 1390 955" class="rel-stroke" />
+    <line x1="998" y1="1165" x2="998" y2="1177" class="rel-stroke" />
+    <line x1="1004" y1="1165" x2="1004" y2="1177" class="rel-stroke" />
+  
+    <line x1="1378.5" y1="955" x2="1390" y2="948.5" class="rel-stroke" />
+    <line x1="1378.5" y1="955" x2="1390" y2="961.5" class="rel-stroke" />
+    <circle cx="1374" cy="955" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 990 1222 L 1037.0 1222.0 Q 1042.0 1222.0 1042.0 1227.0 L 1042.0 1323.0 Q 1042.0 1328.0 1047.0 1328.0 L 1390 1328" class="rel-stroke" />
+    <line x1="998" y1="1216" x2="998" y2="1228" class="rel-stroke" />
+    <line x1="1004" y1="1216" x2="1004" y2="1228" class="rel-stroke" />
+  
+    <line x1="1378.5" y1="1328" x2="1390" y2="1321.5" class="rel-stroke" />
+    <line x1="1378.5" y1="1328" x2="1390" y2="1334.5" class="rel-stroke" />
+    <circle cx="1374" cy="1328" r="4.3" fill="#18171C" class="rel-stroke" />
+    <path d="M 1025 1630 L 1390 1630" class="rel-stroke" />
+    <line x1="1033" y1="1624" x2="1033" y2="1636" class="rel-stroke" />
+    <line x1="1039" y1="1624" x2="1039" y2="1636" class="rel-stroke" />
+  
+    <line x1="1378.5" y1="1630" x2="1390" y2="1623.5" class="rel-stroke" />
+    <line x1="1378.5" y1="1630" x2="1390" y2="1636.5" class="rel-stroke" />
+    <circle cx="1374" cy="1630" r="4.3" fill="#18171C" class="rel-stroke" />
+  
+  <!-- RELATIONSHIP LABELS -->
+  <g transform="translate(532, 160)">
+    <rect x="-45.0" y="-9.5" width="89.9" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">desglosa en</text>
+  </g>
+  <g transform="translate(1188, 160)">
+    <rect x="-62.2" y="-9.5" width="124.4" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">clasifica muerte</text>
+  </g>
+  <g transform="translate(515, 275)">
+    <rect x="-45.0" y="-9.5" width="89.9" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">registra en</text>
+  </g>
+  <g transform="translate(425, 650)">
+    <rect x="-34.6" y="-9.5" width="69.2" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">autoriza</text>
+  </g>
+  <g transform="translate(498, 845)">
+    <rect x="-34.6" y="-9.5" width="69.2" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">contiene</text>
+  </g>
+  <g transform="translate(565, 1180)">
+    <rect x="-34.6" y="-9.5" width="69.2" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">asigna a</text>
+  </g>
+  <g transform="translate(925, 1435)">
+    <rect x="-41.5" y="-9.5" width="83.0" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">consume en</text>
+  </g>
+  <g transform="translate(425, 1555)">
+    <rect x="-24.3" y="-9.5" width="48.5" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">posee</text>
+  </g>
+  <g transform="translate(655, 1825)">
+    <rect x="-34.6" y="-9.5" width="69.2" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">controla</text>
+  </g>
+  <g transform="translate(1195, 625)">
+    <rect x="-69.1" y="-9.5" width="138.2" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">asocia movimientos</text>
+  </g>
+  <g transform="translate(1165, 860)">
+    <rect x="-51.9" y="-9.5" width="103.7" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">alimenta lote</text>
+  </g>
+  <g transform="translate(1165, 922)">
+    <rect x="-31.2" y="-9.5" width="62.3" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">captura</text>
+  </g>
+  <g transform="translate(1165, 1171)">
+    <rect x="-34.6" y="-9.5" width="69.2" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">registra</text>
+  </g>
+  <g transform="translate(1185, 1328)">
+    <rect x="-24.3" y="-9.5" width="48.5" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">posee</text>
+  </g>
+  <g transform="translate(1205, 1630)">
+    <rect x="-45.0" y="-9.5" width="89.9" height="19" rx="3" class="rel-label-bg" />
+    <text x="0" y="0" class="rel-label">almacena en</text>
+  </g>
+
+  <!-- ENTITIES / TABLES -->
+  <g transform="translate(110, 110)">
+    <rect x="0" y="0" width="230" height="102" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="228.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="230" y2="38" class="entity-divider" />
+    <text x="115.0" y="24.5" class="entity-title">causas_mortalidad</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="215" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="228" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-key">UK</text><text x="42" y="86" class="col-type">string</text><text x="215" y="86" class="col-name">nombre</text>
+  </g>
+  <g transform="translate(725, 98)">
+    <rect x="0" y="0" width="260" height="126" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="258.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="260" y2="38" class="entity-divider" />
+    <text x="130.0" y="24.5" class="entity-title">detalles_mortalidad</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="245" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="258" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-key">FK</text><text x="42" y="86" class="col-type">int</text><text x="245" y="86" class="col-name">causa_id</text>
+    <text x="15" y="110" class="col-type">string</text><text x="245" y="110" class="col-name">descripcion</text>
+  </g>
+  <g transform="translate(1390, 50)">
+    <rect x="0" y="0" width="375" height="510" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="373.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="375" y2="38" class="entity-divider" />
+    <text x="187.5" y="24.5" class="entity-title">cerdos_movimientos</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="360" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="373" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-key">FK</text><text x="42" y="86" class="col-type">int</text><text x="360" y="86" class="col-name">granja_id</text>
+    <text x="15" y="110" class="col-key">FK</text><text x="42" y="110" class="col-type">int</text><text x="360" y="110" class="col-name">lote_id</text>
+    <rect x="1" y="118" width="373" height="24" class="row-alt" />
+    <text x="15" y="134" class="col-key">FK</text><text x="42" y="134" class="col-type">int</text><text x="360" y="134" class="col-name">usuario_id</text>
+    <text x="15" y="158" class="col-type">string</text><text x="360" y="158" class="col-name">sitio</text>
+    <rect x="1" y="166" width="373" height="24" class="row-alt" />
+    <text x="15" y="182" class="col-type">string</text><text x="360" y="182" class="col-name">movimiento</text>
+    <text x="15" y="206" class="col-type">string</text><text x="360" y="206" class="col-name">procedencia</text>
+    <rect x="1" y="214" width="373" height="24" class="row-alt" />
+    <text x="15" y="230" class="col-type">string</text><text x="360" y="230" class="col-name">destino</text>
+    <text x="15" y="254" class="col-type">int</text><text x="360" y="254" class="col-name">edad</text>
+    <rect x="1" y="262" width="373" height="24" class="row-alt" />
+    <text x="15" y="278" class="col-type">decimal</text><text x="360" y="278" class="col-name">peso_promedio</text>
+    <text x="15" y="302" class="col-type">int</text><text x="360" y="302" class="col-name">numero_machos</text>
+    <rect x="1" y="310" width="373" height="24" class="row-alt" />
+    <text x="15" y="326" class="col-type">int</text><text x="360" y="326" class="col-name">numero_hembras</text>
+    <text x="15" y="350" class="col-type">int</text><text x="360" y="350" class="col-name">cantidad</text>
+    <rect x="1" y="358" width="373" height="24" class="row-alt" />
+    <text x="15" y="374" class="col-type">string</text><text x="360" y="374" class="col-name">vehiculo</text>
+    <text x="15" y="398" class="col-type">string</text><text x="360" y="398" class="col-name">num_remision</text>
+    <rect x="1" y="406" width="373" height="24" class="row-alt" />
+    <text x="15" y="422" class="col-type">string</text><text x="360" y="422" class="col-name">num_guia_sanitaria</text>
+    <text x="15" y="446" class="col-type">decimal</text><text x="360" y="446" class="col-name">tiempo_ayuno_horas</text>
+    <rect x="1" y="454" width="373" height="24" class="row-alt" />
+    <text x="15" y="470" class="col-key">FK</text><text x="42" y="470" class="col-type">int</text><text x="360" y="470" class="col-name">detalle_mortalidad_id</text>
+    <text x="15" y="494" class="col-type">datetime</text><text x="360" y="494" class="col-name">fecha_captura</text>
+  </g>
+  <g transform="translate(705, 440)">
+    <rect x="0" y="0" width="300" height="126" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="298.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="300" y2="38" class="entity-divider" />
+    <text x="150.0" y="24.5" class="entity-title">granja_procedencias</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="285" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="298" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-key">FK</text><text x="42" y="86" class="col-type">int</text><text x="285" y="86" class="col-name">granja_id</text>
+    <text x="15" y="110" class="col-type">string</text><text x="285" y="110" class="col-name">procedencia_nombre</text>
+  </g>
+  <g transform="translate(685, 650)">
+    <rect x="0" y="0" width="340" height="294" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="338.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="340" y2="38" class="entity-divider" />
+    <text x="170.0" y="24.5" class="entity-title">lotes</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="325" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="338" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-key">UK</text><text x="42" y="86" class="col-type">string</text><text x="325" y="86" class="col-name">nombre</text>
+    <text x="15" y="110" class="col-key">FK</text><text x="42" y="110" class="col-type">int</text><text x="325" y="110" class="col-name">granja_id</text>
+    <rect x="1" y="118" width="338" height="24" class="row-alt" />
+    <text x="15" y="134" class="col-type">string</text><text x="325" y="134" class="col-name">sitio</text>
+    <text x="15" y="158" class="col-type">date</text><text x="325" y="158" class="col-name">fecha_inicial_lote</text>
+    <rect x="1" y="166" width="338" height="24" class="row-alt" />
+    <text x="15" y="182" class="col-type">string</text><text x="325" y="182" class="col-name">procedencia</text>
+    <text x="15" y="206" class="col-type">decimal</text><text x="325" y="206" class="col-name">peso_inicial_promedio</text>
+    <rect x="1" y="214" width="338" height="24" class="row-alt" />
+    <text x="15" y="230" class="col-type">int</text><text x="325" y="230" class="col-name">edad_inicial_promedio</text>
+    <text x="15" y="254" class="col-type">string</text><text x="325" y="254" class="col-name">estado</text>
+    <rect x="1" y="262" width="338" height="24" class="row-alt" />
+    <text x="15" y="278" class="col-type">datetime</text><text x="325" y="278" class="col-name">fecha_registro</text>
+  </g>
+  <g transform="translate(1390, 760)">
+    <rect x="0" y="0" width="375" height="342" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="373.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="375" y2="38" class="entity-divider" />
+    <text x="187.5" y="24.5" class="entity-title">alimentos_movimientos</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="360" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="373" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-key">FK</text><text x="42" y="86" class="col-type">int</text><text x="360" y="86" class="col-name">granja_id</text>
+    <text x="15" y="110" class="col-key">FK</text><text x="42" y="110" class="col-type">int</text><text x="360" y="110" class="col-name">usuario_id</text>
+    <rect x="1" y="118" width="373" height="24" class="row-alt" />
+    <text x="15" y="134" class="col-type">string</text><text x="360" y="134" class="col-name">sitio</text>
+    <text x="15" y="158" class="col-key">FK</text><text x="42" y="158" class="col-type">int</text><text x="360" y="158" class="col-name">lote_id</text>
+    <rect x="1" y="166" width="373" height="24" class="row-alt" />
+    <text x="15" y="182" class="col-type">int</text><text x="360" y="182" class="col-name">numero_hembras</text>
+    <text x="15" y="206" class="col-type">string</text><text x="360" y="206" class="col-name">movimiento</text>
+    <rect x="1" y="214" width="373" height="24" class="row-alt" />
+    <text x="15" y="230" class="col-type">string</text><text x="360" y="230" class="col-name">alimento</text>
+    <text x="15" y="254" class="col-type">decimal</text><text x="360" y="254" class="col-name">cantidad</text>
+    <rect x="1" y="262" width="373" height="24" class="row-alt" />
+    <text x="15" y="278" class="col-type">string</text><text x="360" y="278" class="col-name">vehiculo</text>
+    <text x="15" y="302" class="col-type">string</text><text x="360" y="302" class="col-name">traslado</text>
+    <rect x="1" y="310" width="373" height="24" class="row-alt" />
+    <text x="15" y="326" class="col-type">datetime</text><text x="360" y="326" class="col-name">fecha_registro</text>
+  </g>
+  <g transform="translate(45, 1085)">
+    <rect x="0" y="0" width="285" height="174" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="283.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="285" y2="38" class="entity-divider" />
+    <text x="142.5" y="24.5" class="entity-title">granjas</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="270" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="283" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-key">UK</text><text x="42" y="86" class="col-type">string</text><text x="270" y="86" class="col-name">codigo_manager</text>
+    <text x="15" y="110" class="col-key">UK</text><text x="42" y="110" class="col-type">string</text><text x="270" y="110" class="col-name">nombre</text>
+    <rect x="1" y="118" width="283" height="24" class="row-alt" />
+    <text x="15" y="134" class="col-type">string</text><text x="270" y="134" class="col-name">ubicacion</text>
+    <text x="15" y="158" class="col-type">string</text><text x="270" y="158" class="col-name">procedencias</text>
+  </g>
+  <g transform="translate(720, 1060)">
+    <rect x="0" y="0" width="270" height="222" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="268.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="270" y2="38" class="entity-divider" />
+    <text x="135.0" y="24.5" class="entity-title">usuarios</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="255" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="268" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-type">string</text><text x="255" y="86" class="col-name">nombre</text>
+    <text x="15" y="110" class="col-key">UK</text><text x="42" y="110" class="col-type">string</text><text x="255" y="110" class="col-name">usuario</text>
+    <rect x="1" y="118" width="268" height="24" class="row-alt" />
+    <text x="15" y="134" class="col-type">string</text><text x="255" y="134" class="col-name">password_hash</text>
+    <text x="15" y="158" class="col-type">string</text><text x="255" y="158" class="col-name">rol</text>
+    <rect x="1" y="166" width="268" height="24" class="row-alt" />
+    <text x="15" y="182" class="col-key">FK</text><text x="42" y="182" class="col-type">int</text><text x="255" y="182" class="col-name">granja_id</text>
+    <text x="15" y="206" class="col-type">boolean</text><text x="255" y="206" class="col-name">activo</text>
+  </g>
+  <g transform="translate(1390, 1245)">
+    <rect x="0" y="0" width="280" height="174" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="278.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="280" y2="38" class="entity-divider" />
+    <text x="140.0" y="24.5" class="entity-title">usuario_permisos</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="265" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="278" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-key">FK</text><text x="42" y="86" class="col-type">int</text><text x="265" y="86" class="col-name">usuario_id</text>
+    <text x="15" y="110" class="col-type">string</text><text x="265" y="110" class="col-name">modulo</text>
+    <rect x="1" y="118" width="278" height="24" class="row-alt" />
+    <text x="15" y="134" class="col-type">string</text><text x="265" y="134" class="col-name">operacion</text>
+    <text x="15" y="158" class="col-type">boolean</text><text x="265" y="158" class="col-name">permitido</text>
+  </g>
+  <g transform="translate(685, 1555)">
+    <rect x="0" y="0" width="340" height="174" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="338.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="340" y2="38" class="entity-divider" />
+    <text x="170.0" y="24.5" class="entity-title">bodegas</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="325" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="338" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-key">FK</text><text x="42" y="86" class="col-type">int</text><text x="325" y="86" class="col-name">granja_id</text>
+    <text x="15" y="110" class="col-type">string</text><text x="325" y="110" class="col-name">nombre</text>
+    <rect x="1" y="118" width="338" height="24" class="row-alt" />
+    <text x="15" y="134" class="col-type">decimal</text><text x="325" y="134" class="col-name">capacidad_almacenamiento</text>
+    <text x="15" y="158" class="col-type">string</text><text x="325" y="158" class="col-name">sitio</text>
+  </g>
+  <g transform="translate(1390, 1545)">
+    <rect x="0" y="0" width="310" height="198" rx="2" class="entity-box" />
+    <rect x="0.65" y="0.65" width="308.7" height="37.35" rx="1.5" class="entity-header" />
+    <line x1="0" y1="38" x2="310" y2="38" class="entity-divider" />
+    <text x="155.0" y="24.5" class="entity-title">stock_alimentos</text>
+    <text x="15" y="62" class="col-key">PK</text><text x="42" y="62" class="col-type">int</text><text x="295" y="62" class="col-name">id</text>
+    <rect x="1" y="70" width="308" height="24" class="row-alt" />
+    <text x="15" y="86" class="col-key">FK</text><text x="42" y="86" class="col-type">int</text><text x="295" y="86" class="col-name">bodega_id</text>
+    <text x="15" y="110" class="col-key">FK</text><text x="42" y="110" class="col-type">int</text><text x="295" y="110" class="col-name">granja_id</text>
+    <rect x="1" y="118" width="308" height="24" class="row-alt" />
+    <text x="15" y="134" class="col-type">string</text><text x="295" y="134" class="col-name">tipo_alimento</text>
+    <text x="15" y="158" class="col-type">decimal</text><text x="295" y="158" class="col-name">stock</text>
+    <rect x="1" y="166" width="308" height="24" class="row-alt" />
+    <text x="15" y="182" class="col-type">datetime</text><text x="295" y="182" class="col-name">actualizado_en</text>
+  </g>
+</svg>

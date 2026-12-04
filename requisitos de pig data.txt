@@ -1,0 +1,22 @@
+requisitos de pig data 
+
+el sistema debe permitir registrar, varias granjas
+el sistema debe permitir registrar, entrada de cerdos por granja
+el sistema debe permitir registrar, la salida de cerdos por granja
+el sistema debe permitir registrar, la taza de mortalidad de los cerdos por granja 
+el sistema debe permitir registrar, el consumo de alimentos por granja
+el sistema debe permitir registrar, la entrada de alimentos por granja
+el sistema debe permitir registrar, la salida de alimentos por granja
+el sistema debe permitir registrar, los lotes de cerdos por granja
+el sistema debe permitir registrar, el stock de almento por granja
+el sistema debe permitir registrar, los pedidos de insumos por granja
+el sistema debe permitir registrar, los pedidos de medicamentos por granja
+el sistema debe permitir registrar, alimentos por granja
+el sistema debe permitir, tener una programación para cunado los cerdos esten listos y en su peso ideal para su salida de la granja, por granja 
+el sistema debe permitir registrar, el consumo de insumos por granja
+el sistema debe permitir registrar, el stock ge insumos gastados por granja
+el sistema debe permitir registrar, dos usuarios inicialmente para hacer pruebas un admin y un usuario normal 
+el sistema debe permitir registrar, permisos especiales para el user admin 
+el sistema debe de permitir, poder funcionar en celular
+el sistema debe de tener, quicksinc, delay, offline mode
+

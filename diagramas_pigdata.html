@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PigData 2.0 — Diagramas de Base de Datos</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+    .header-bar {
+      max-width: 1400px;
+      margin: 0 auto 20px auto;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header-bar h1 { font-size: 22px; color: var(--accent); }
+    .header-bar p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .badge {
+      background: #0284c7;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .tabs {
+      max-width: 1400px;
+      margin: 0 auto 16px auto;
+      display: flex;
+      gap: 10px;
+    }
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      overflow-x: auto;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+    .editor-section {
+      max-width: 1400px;
+      margin: 20px auto 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .editor-section h3 {
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%;
+      height: 240px;
+      background: #0b0f19;
+      color: #38bdf8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      resize: vertical;
+    }
+    .btn-render {
+      margin-top: 10px;
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-render:hover { background: #059669; }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <div>
+      <h1>PigData 2.0 — Diagramas de Base de Datos</h1>
+      <p>Concordancia 100% estricta con las notas de Obsidian (<code>baul / PigData 2.0 / modulos</code>)</p>
+    </div>
+    <span class="badge">MySQL • Interactivo</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('mer')">1. Modelo Entidad-Relación (MER)</button>
+    <button class="tab-btn" onclick="switchTab('ml')">2. Modelo Lógico Relacional (ML)</button>
+  </div>
+
+  <div class="container">
+    <div id="tab-mer" class="tab-content active">
+      <div id="mer-output" class="mermaid">
+erDiagram
+    granjas ||--o{ granja_procedencias : "autoriza"
+    granjas ||--o{ bodegas : "posee"
+    granjas ||--o{ usuarios : "asigna a"
+    granjas ||--o{ lotes : "contiene"
+    granjas ||--o{ cerdos_movimientos : "registra en"
+    granjas ||--o{ stock_alimentos : "controla"
+    granjas ||--o{ alimentos_movimientos : "consume en"
+
+    bodegas ||--o{ stock_alimentos : "almacena en"
+
+    usuarios ||--o{ usuario_permisos : "posee"
+    usuarios ||--o{ cerdos_movimientos : "captura"
+    usuarios ||--o{ alimentos_movimientos : "registra"
+
+    lotes ||--o{ cerdos_movimientos : "asocia movimientos"
+    lotes ||--o{ alimentos_movimientos : "alimenta lote"
+
+    causas_mortalidad ||--o{ detalles_mortalidad : "desglosa en"
+    detalles_mortalidad ||--o{ cerdos_movimientos : "clasifica muerte"
+
+    granjas {
+        int id PK
+        string codigo_manager UK "Codigo amarrado al Manager para costeo"
+        string nombre UK "Nombre de la granja"
+        string ubicacion "Ubicacion / La ubi"
+        string procedencias "Procedencias autorizadas"
+    }
+
+    granja_procedencias {
+        int id PK
+        int granja_id FK
+        string procedencia_nombre "Sucursales de donde llegan cerdos"
+    }
+
+    bodegas {
+        int id PK
+        int granja_id FK "Granja a la que esta asociada"
+        string nombre "Nombre de la bodega"
+        decimal capacidad_almacenamiento "Capacidad de almacenamiento"
+        string sitio "Ceba precebo o cria para listado alimentos"
+    }
+
+    usuarios {
+        int id PK
+        string nombre "Nombre completo"
+        string usuario UK "Usuario de ingreso"
+        string password_hash "Contraseña"
+        string rol "Rol dentro de la app"
+        int granja_id FK "Granja asignada"
+    }
+
+    usuario_permisos {
+        int id PK
+        int usuario_id FK
+        string modulo "Modulo de pig data"
+        string operacion "Tablas de operatividad / Permisos"
+        boolean permitido "Estado permiso"
+    }
+
+    lotes {
+        int id PK
+        string nombre UK "Automatico semana-ano-sitio (ej: 48-26 CB)"
+        int granja_id FK "Granja relacionada automaticamente"
+        string sitio "Ceba precebos y reemplazos"
+        date fecha_inicial_lote "Fecha inicial de creacion del lote"
+        string procedencia "Campo procedencia"
+        decimal peso_inicial_promedio "Precebos >= 6kg; Ceba 6kg a >=30kg"
+        int edad_inicial_promedio "Precebos destetados 21 dias; Ceba 70 dias"
+        string estado "Activo o inactivo"
+        datetime fecha_registro "Fecha cuando fue ingresado al sistema"
+    }
+
+    cerdos_movimientos {
+        int id PK
+        int granja_id FK "Granja del usuario"
+        int lote_id FK "Lote activo del sitio elegido"
+        int usuario_id FK "Usuario que captura"
+        string sitio "1 2 3 ceba precebos y cria"
+        string movimiento "Entrada salida o mortalidad"
+        string procedencia "Listado procedencias de la granja"
+        string destino "Solo salida: lista de sucursales"
+        int edad "Solo se pide en entrada"
+        decimal peso_promedio "Peso promedio cerdos"
+        int numero_machos "Machos en entrada salida y mortalidad"
+        int numero_hembras "Hembras en entrada salida y mortalidad"
+        int cantidad "Calculado machos + hembras"
+        string vehiculo "Solo entrada y salida"
+        string num_remision "Solo entrada y salida"
+        string num_guia_sanitaria "Solo salida"
+        decimal tiempo_ayuno_horas "Solo salida en horas"
+        int detalle_mortalidad_id FK "Causa y detalle de mortalidad"
+        datetime fecha_captura "Fecha de registro automatica"
+    }
+
+    causas_mortalidad {
+        int id PK
+        string nombre UK "Causa de mortalidad"
+    }
+
+    detalles_mortalidad {
+        int id PK
+        int causa_id FK
+        string descripcion "Detalle especifico de la causa"
+    }
+
+    stock_alimentos {
+        int id PK
+        int bodega_id FK "Bodega solamente de la granja"
+        int granja_id FK "Granja por codigo"
+        string tipo_alimento "Tipo de alimento (Solo Admin/Permisos)"
+        decimal stock "Stock calculado automatico"
+    }
+
+    alimentos_movimientos {
+        int id PK
+        int granja_id FK "Granja"
+        int usuario_id FK "Usuario"
+        string sitio "Ceba precebo y cria"
+        int lote_id FK "Lote activo (oculto en cria)"
+        int numero_hembras "Especifico para cria"
+        string movimiento "Entrada salida y consumo"
+        string alimento "Listado de stock o boton ver todos"
+        decimal cantidad "Cantidad de alimento"
+        string vehiculo "Solo en entradas o salidas"
+        string traslado "Solo en entrada"
+        datetime fecha_registro "Fecha de registro"
+    }
+      </div>
+    </div>
+
+    <div id="tab-ml" class="tab-content">
+      <div id="ml-output" class="mermaid">
+erDiagram
+    granjas ||--o{ granja_procedencias : "fk_proc_granja"
+    granjas ||--o{ bodegas : "fk_bodega_granja"
+    granjas ||--o{ usuarios : "fk_usuario_granja"
+    granjas ||--o{ lotes : "fk_lote_granja"
+    granjas ||--o{ cerdos_movimientos : "fk_cerdos_granja"
+    granjas ||--o{ stock_alimentos : "fk_stock_granja"
+    granjas ||--o{ alimentos_movimientos : "fk_alim_granja"
+
+    bodegas ||--o{ stock_alimentos : "fk_stock_bodega"
+
+    usuarios ||--o{ usuario_permisos : "fk_permiso_usuario"
+    usuarios ||--o{ cerdos_movimientos : "fk_cerdos_usuario"
+    usuarios ||--o{ alimentos_movimientos : "fk_alim_usuario"
+
+    lotes ||--o{ cerdos_movimientos : "fk_cerdos_lote"
+    lotes ||--o{ alimentos_movimientos : "fk_alim_lote"
+
+    causas_mortalidad ||--o{ detalles_mortalidad : "fk_detalle_causa"
+    detalles_mortalidad ||--o{ cerdos_movimientos : "fk_cerdos_mortalidad"
+
+    granjas {
+        int id PK
+        varchar_50 codigo_manager UK
+        varchar_100 nombre UK
+        varchar_255 ubicacion
+        varchar_255 procedencias
+        timestamp creado_en
+    }
+
+    granja_procedencias {
+        int id PK
+        int granja_id FK
+        varchar_100 procedencia_nombre
+    }
+
+    bodegas {
+        int id PK
+        int granja_id FK
+        varchar_100 nombre
+        decimal_12_2 capacidad_almacenamiento
+        enum_ceba_precebo_cria sitio
+        timestamp creado_en
+    }
+
+    usuarios {
+        int id PK
+        varchar_120 nombre
+        varchar_60 usuario UK
+        varchar_255 password_hash
+        varchar_50 rol
+        int granja_id FK
+        tinyint_1 activo
+        timestamp creado_en
+    }
+
+    usuario_permisos {
+        int id PK
+        int usuario_id FK
+        varchar_60 modulo
+        varchar_60 operacion
+        tinyint_1 permitido
+    }
+
+    lotes {
+        int id PK
+        varchar_50 nombre UK
+        int granja_id FK
+        enum_ceba_precebos_reemplazos sitio
+        date fecha_inicial_lote
+        varchar_100 procedencia
+        decimal_8_2 peso_inicial_promedio
+        int edad_inicial_promedio
+        enum_activo_inactivo estado
+        timestamp fecha_registro
+    }
+
+    cerdos_movimientos {
+        int id PK
+        int granja_id FK
+        int lote_id FK
+        int usuario_id FK
+        enum_ceba_precebos_cria sitio
+        enum_entrada_salida_mortalidad movimiento
+        varchar_100 procedencia
+        varchar_100 destino
+        int edad
+        decimal_8_2 peso_promedio
+        int numero_machos
+        int numero_hembras
+        int cantidad
+        varchar_80 vehiculo
+        varchar_80 num_remision
+        varchar_80 num_guia_sanitaria
+        decimal_5_2 tiempo_ayuno_horas
+        int detalle_mortalidad_id FK
+        timestamp fecha_captura
+    }
+
+    causas_mortalidad {
+        int id PK
+        varchar_100 nombre UK
+    }
+
+    detalles_mortalidad {
+        int id PK
+        int causa_id FK
+        varchar_150 descripcion
+    }
+
+    stock_alimentos {
+        int id PK
+        int bodega_id FK
+        int granja_id FK
+        varchar_100 tipo_alimento
+        decimal_12_2 stock
+        timestamp actualizado_en
+    }
+
+    alimentos_movimientos {
+        int id PK
+        int granja_id FK
+        int usuario_id FK
+        enum_ceba_precebo_cria sitio
+        int lote_id FK
+        int numero_hembras
+        enum_entrada_salida_consumo movimiento
+        varchar_100 alimento
+        decimal_10_2 cantidad
+        varchar_80 vehiculo
+        varchar_100 traslado
+        timestamp fecha_registro
+    }
+      </div>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <h3>Editor en Vivo de Diagramas (Modifica y actualiza al instante)</h3>
+    <textarea id="code-editor"></textarea>
+    <button class="btn-render" onclick="updateDiagram()">Actualizar Diagrama</button>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        darkMode: true,
+        background: '#111827',
+        primaryColor: '#1e293b',
+        primaryTextColor: '#f8fafc',
+        primaryBorderColor: '#38bdf8',
+        lineColor: '#60a5fa',
+        secondaryColor: '#0f172a',
+        tertiaryColor: '#1e1b4b',
+        attributeBackgroundColorOdd: '#1e293b',
+        attributeBackgroundColorEven: '#0f172a'
+      }
+    });
+
+    let currentTab = 'mer';
+    const codeEditor = document.getElementById('code-editor');
+
+    function syncEditor() {
+      const activeDiv = currentTab === 'mer' ? document.getElementById('mer-output') : document.getElementById('ml-output');
+      codeEditor.value = activeDiv.getAttribute('data-raw') || activeDiv.textContent.trim();
+    }
+
+    // Save initial raw codes
+    document.getElementById('mer-output').setAttribute('data-raw', document.getElementById('mer-output').textContent.trim());
+    document.getElementById('ml-output').setAttribute('data-raw', document.getElementById('ml-output').textContent.trim());
+    syncEditor();
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      
+      if (tab === 'mer') {
+        document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+        document.getElementById('tab-mer').classList.add('active');
+      } else {
+        document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+        document.getElementById('tab-ml').classList.add('active');
+      }
+      syncEditor();
+    }
+
+    async function updateDiagram() {
+      const targetDiv = currentTab === 'mer' ? document.getElementById('mer-output') : document.getElementById('ml-output');
+      const newCode = codeEditor.value;
+      targetDiv.setAttribute('data-raw', newCode);
+      targetDiv.removeAttribute('data-processed');
+      targetDiv.innerHTML = newCode;
+      await mermaid.run({ nodes: [targetDiv] });
+    }
+  </script>
+</body>
+</html>

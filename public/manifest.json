@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Goloso Carnes — PigData 2.0",
+  "short_name": "Goloso PigData",
+  "description": "Sistema de Gestión Porcina Modular 2D y Móvil (Modo Local sin BD)",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#B22B24",
+  "theme_color": "#B22B24",
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

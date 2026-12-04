@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#B22B24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Goloso PigData" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png" />
+  <link rel="apple-touch-icon" href="/img/icon-192.png" />
+  <title>Goloso Carnes — PigData 2.0</title>
+  <link rel="stylesheet" href="/css/style.css?v=10" />
+</head>
+<body class="mobile-in-farms">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <svg class="topbar-logo-svg" viewBox="0 0 300 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Goloso Carnes">
+          <path d="M150 8 C230 8 288 32 288 64 C288 86 244 82 204 88 C178 92 175 118 128 118 C62 118 12 96 12 64 C12 30 70 8 150 8 Z" fill="#E30613" stroke="#24140E" stroke-width="6"/>
+          <text x="150" y="75" text-anchor="middle" font-family="'Segoe UI', Arial Black, sans-serif" font-weight="900" font-size="45" letter-spacing="1" fill="#8C0808" transform="translate(2,2)">GOLOSO</text>
+          <text x="150" y="75" text-anchor="middle" font-family="'Segoe UI', Arial Black, sans-serif" font-weight="900" font-size="45" letter-spacing="1" fill="#FFF000">GOLOSO</text>
+          <text x="233" y="114" text-anchor="middle" font-family="'Segoe UI', Arial Black, sans-serif" font-weight="900" font-size="21" letter-spacing="0.5" fill="#24140E">CARNES!</text>
+        </svg>
+        <div>
+          <div class="topbar-title">PigData 2.0</div>
+          <div class="topbar-sub" id="userNameLabel">Cargando usuario...</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="userRoleLabel" class="role-chip">Rol</span>
+        <a id="btnVistaCelular" href="/celular.html" class="btn-outline btn-mobile-preview">📱 Vista Celular</a>
+        <button id="btnInstalarPwaTop" class="btn-install-top" type="button">Descargar App</button>
+        <button id="btnResetDemo" class="btn-outline" type="button">Restablecer</button>
+        <button id="btnLogout" class="btn-outline danger" type="button">Salir</button>
+      </div>
+    </div>
+
+    <div class="subbar">
+      <div class="subbar-inner">
+        <div class="crumb-wrap" id="crumbWrap">Mapa de Granjas · 4 activas</div>
+        <button id="btnToggleAllModules" class="btn-outline" type="button">Expandir todos</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <div id="demoFeedbackBanner" class="toast-msg ok hidden" style="margin-bottom: 12px;"></div>
+    <!-- Nivel 1: Granjas (sin bodegas en pantalla principal) -->
+    <section id="farmsSection">
+      <div class="section-header-row">
+        <p class="section-kicker">1. Selecciona una granja para ver sus módulos</p>
+        <div class="summary-pill" id="globalSummaryPill"></div>
+      </div>
+      <div id="farmsGrid" class="farms-grid"></div>
+    </section>
+
+    <!-- Nivel 2 & 3: Módulos cerrados por defecto -> Corrales con Lote -->
+    <section id="modulesSection">
+      <div id="farmBannerCard" class="farm-banner-card"></div>
+      <div class="section-header-row">
+        <p class="section-kicker">2. Haz clic en un módulo para desplegar sus corrales</p>
+      </div>
+      <div id="modulesStack" class="modules-stack"></div>
+    </section>
+  </main>
+
+  <!-- Modal en Escritorio / Bottom Sheet en Celular -->
+  <div id="corralModalBackdrop" class="modal-backdrop">
+    <div id="corralModalDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalCorralTitle">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <div>
+          <div id="modalCorralTitle" class="mh-corral-title">MOD-01 · C-01</div>
+          <div id="modalCorralSub" class="mh-corral-sub">Lote</div>
+        </div>
+        <button id="btnCloseCorralModal" class="modal-close" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <div id="modalCorralScroll" class="modal-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Instalación / Descarga de App -->
+  <div id="installModalBackdrop" class="modal-backdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalInstallTitle" style="max-width: 520px;">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <div>
+          <div id="modalInstallTitle" class="mh-corral-title">Descargar PigData 2.0 en tu dispositivo</div>
+          <div class="mh-corral-sub">Instálala como aplicación web (PWA) para acceso directo y uso sin internet.</div>
+        </div>
+        <button id="btnCloseInstallModal" class="modal-close" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-scroll">
+        <div class="install-steps-list">
+          <div class="install-step-card">
+            <strong>Android (Google Chrome / Edge)</strong>
+            <span>Toca el menú <b>⋮</b> del navegador y selecciona <b>Instalar aplicación</b> o <b>Agregar a la pantalla principal</b>.</span>
+          </div>
+          <div class="install-step-card">
+            <strong>iPhone / iPad (Safari)</strong>
+            <span>Toca el botón <b>Compartir</b> (cuadro con flecha hacia arriba) y elige <b>Agregar a inicio</b>.</span>
+          </div>
+          <div class="install-step-card">
+            <strong>Computador (Chrome / Edge)</strong>
+            <span>Haz clic en el ícono de instalar en la barra de direcciones (<b>⊕</b>) o en <b>Menú → Instalar Goloso PigData</b>.</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+          <button id="btnHideInstallBtn" class="btn-outline" type="button">Ocultar botón Descargar App</button>
+          <button id="btnAcceptInstallInfo" class="btn-install-top" type="button">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/store.js?v=10"></script>
+  <script src="/js/app.js?v=10"></script>
+</body>
+</html>

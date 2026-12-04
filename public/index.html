@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#B22B24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Goloso PigData" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png" />
+  <link rel="apple-touch-icon" href="/img/icon-192.png" />
+  <title>Goloso Carnes — PigData 2.0</title>
+  <link rel="stylesheet" href="/css/style.css?v=10" />
+</head>
+<body class="login-body">
+  <main class="login-wrapper">
+    <div class="login-logo-hero">
+      <svg viewBox="0 0 300 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Goloso Carnes">
+        <path d="M150 8 C230 8 288 32 288 64 C288 86 244 82 204 88 C178 92 175 118 128 118 C62 118 12 96 12 64 C12 30 70 8 150 8 Z" fill="#E30613" stroke="#24140E" stroke-width="6"/>
+        <text x="150" y="75" text-anchor="middle" font-family="'Segoe UI', Arial Black, sans-serif" font-weight="900" font-size="45" letter-spacing="1" fill="#8C0808" transform="translate(2,2)">GOLOSO</text>
+        <text x="150" y="75" text-anchor="middle" font-family="'Segoe UI', Arial Black, sans-serif" font-weight="900" font-size="45" letter-spacing="1" fill="#FFF000">GOLOSO</text>
+        <text x="233" y="114" text-anchor="middle" font-family="'Segoe UI', Arial Black, sans-serif" font-weight="900" font-size="21" letter-spacing="0.5" fill="#24140E">CARNES!</text>
+      </svg>
+      <div class="login-hero-tag">PigData 2.0 · Gestión Porcina Modular</div>
+    </div>
+
+    <section class="login-card">
+      <div class="login-card-head">
+        <h1 class="login-card-title">Iniciar sesión</h1>
+        <span class="login-pill">Modo Local · Sin BD</span>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="usuario">Usuario</label>
+          <input
+            type="text"
+            id="usuario"
+            name="usuario"
+            value="v.restrepo"
+            placeholder="Ej: v.restrepo o admin"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            value="goloso2026"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary-full">Ingresar al sistema</button>
+      </form>
+
+      <button type="button" id="btnInstalarPwaLogin" class="btn-install-pwa">
+        Descargar / Instalar App
+      </button>
+
+      <a id="btnVistaCelularLogin" href="/celular.html?screen=login" class="btn-mobile-preview-full">
+        📱 Ver en Vista Celular (390 × 844)
+      </a>
+
+      <div id="installGuideLogin" class="install-guide-box hidden">
+        <strong>Cómo instalar en tu dispositivo:</strong>
+        <ul>
+          <li><b>Android (Chrome):</b> Menú ⋮ → <i>Instalar aplicación</i>.</li>
+          <li><b>iPhone (Safari):</b> Botón Compartir → <i>Agregar a inicio</i>.</li>
+          <li><b>PC (Chrome/Edge):</b> Ícono instalar en la barra de URL.</li>
+        </ul>
+      </div>
+
+      <div id="mensajeAlerta" class="alert-box"></div>
+
+      <div class="quick-roles-wrap">
+        <div class="quick-roles-label">Acceso rápido por rol</div>
+        <div class="quick-roles-grid">
+          <button type="button" class="role-btn" data-quick-user="v.restrepo">
+            <strong>Administrador</strong>
+            <span>v.restrepo</span>
+          </button>
+          <button type="button" class="role-btn" data-quick-user="j.ruiz">
+            <strong>Supervisor</strong>
+            <span>j.ruiz</span>
+          </button>
+          <button type="button" class="role-btn" data-quick-user="c.mendoza">
+            <strong>Granjero</strong>
+            <span>c.mendoza</span>
+          </button>
+          <button type="button" class="role-btn" data-quick-user="l.gomez">
+            <strong>Comercial</strong>
+            <span>l.gomez</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/store.js?v=10"></script>
+  <script src="/js/login.js?v=10"></script>
+</body>
+</html>
